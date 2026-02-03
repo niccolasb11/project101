@@ -1,33 +1,48 @@
+import { Box, Button, HStack, Wrap, WrapItem } from '@chakra-ui/react';
 import { FamilyIcon } from '../assets/icons';
 import { FAMILY_MEMBERS } from '../theme';
-import './FamilyLegend.css';
 
 export function FamilyLegend({ visibleMembers, onToggleMember }) {
   return (
-    <div className="family-legend" role="group" aria-label="Family members">
-      <FamilyIcon className="family-legend__icon" aria-hidden />
-      <div className="family-legend__list">
+    <HStack role="group" aria-label="Family members" align="flex-start" spacing={3}>
+      <Box color="text.muted">
+        <FamilyIcon width="24" height="24" aria-hidden />
+      </Box>
+      <Wrap spacing="8px">
         {FAMILY_MEMBERS.map((member) => {
           const isVisible = visibleMembers.has(member.id);
           return (
-            <button
-              key={member.id}
-              type="button"
-              className={`family-legend__chip ${!isVisible ? 'family-legend__chip--off' : ''}`}
-              style={{
-                '--chip-color': `var(${member.colorVar})`,
-                '--chip-bg': `var(${member.colorVar}-bg)`,
-              }}
-              onClick={() => onToggleMember(member.id)}
-              aria-pressed={isVisible}
-              title={isVisible ? `Hide ${member.name}` : `Show ${member.name}`}
-            >
-              <span className="family-legend__dot" aria-hidden />
-              <span className="family-legend__name">{member.name}</span>
-            </button>
+            <WrapItem key={member.id}>
+              <Button
+                size="sm"
+                variant={isVisible ? 'solid' : 'outline'}
+                bg={isVisible ? member.bg : 'transparent'}
+                color={isVisible ? member.color : 'text.muted'}
+                borderColor={isVisible ? member.color : 'border.subtle'}
+                onClick={() => onToggleMember(member.id)}
+                aria-pressed={isVisible}
+                leftIcon={
+                  <Box
+                    boxSize="10px"
+                    borderRadius="full"
+                    bg={isVisible ? member.color : 'text.muted'}
+                    aria-hidden
+                  />
+                }
+                _hover={{
+                  bg: isVisible ? member.bg : 'border.subtle',
+                  color: 'text.primary',
+                }}
+                _active={{ transform: 'translateY(1px)' }}
+                borderRadius="full"
+                px={4}
+              >
+                {member.name}
+              </Button>
+            </WrapItem>
           );
         })}
-      </div>
-    </div>
+      </Wrap>
+    </HStack>
   );
 }

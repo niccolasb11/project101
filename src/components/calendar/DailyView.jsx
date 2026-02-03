@@ -1,7 +1,7 @@
+import { Box, Flex, Text, VStack } from '@chakra-ui/react';
 import { getHoursOfDay, formatTime, startOfDay } from '../../utils/dateUtils';
 import { getEventsInRange } from '../../data/mockEvents';
 import { FAMILY_MEMBERS } from '../../theme';
-import './DailyView.css';
 
 const START_HOUR = 5;
 const END_HOUR = 23;
@@ -40,45 +40,94 @@ export function DailyView({ date, visibleMembers }) {
   }
 
   return (
-    <div className="daily-view" id="panel-daily" role="tabpanel" aria-labelledby="tab-daily">
-      <div className="daily-view__grid">
-        <div className="daily-view__time-col">
-          <div className="daily-view__member-header daily-view__member-header--time">
-            <span>Time</span>
-          </div>
-          <div className="daily-view__time-rows">
+    <Box id="panel-daily" role="tabpanel" aria-labelledby="tab-daily" overflowX="auto">
+      <Flex minW="full" align="stretch">
+        <Box
+          w="80px"
+          borderRight="1px solid"
+          borderColor="border.subtle"
+          bg="background.base"
+          flexShrink={0}
+        >
+          <Box
+            px={4}
+            py={3}
+            borderBottom="1px solid"
+            borderColor="border.subtle"
+            fontWeight="600"
+            color="text.muted"
+          >
+            Time
+          </Box>
+          <VStack align="flex-end" spacing={0}>
             {hours.map((h) => (
-              <div key={h} className="daily-view__time-row">
-                {formatTime(new Date(dayStart.getFullYear(), dayStart.getMonth(), dayStart.getDate(), h))}
-              </div>
+              <Flex
+                key={h}
+                h={`${HOUR_HEIGHT}px`}
+                align="flex-start"
+                justify="flex-end"
+                pr={3}
+                pt={1}
+              >
+                <Text fontSize="xs" color="text.muted">
+                  {formatTime(new Date(dayStart.getFullYear(), dayStart.getMonth(), dayStart.getDate(), h))}
+                </Text>
+              </Flex>
             ))}
-          </div>
-        </div>
+          </VStack>
+        </Box>
         {membersToRender.map((member) => {
           const memberEvents = dayEvents.filter((ev) => ev.memberId === member.id);
           const allDayEvents = memberEvents.filter((ev) => ev.allDay);
           const timedEvents = memberEvents.filter((ev) => !ev.allDay);
 
           return (
-            <div key={member.id} className="daily-view__member">
-              <div className="daily-view__member-header">
-                <span className="daily-view__member-name" style={{ color: `var(${member.colorVar})` }}>
+            <Box
+              key={member.id}
+              minW="220px"
+              borderRight="1px solid"
+              borderColor="border.subtle"
+              position="relative"
+            >
+              <Box
+                px={4}
+                py={3}
+                borderBottom="1px solid"
+                borderColor="border.subtle"
+                display="flex"
+                flexDirection="column"
+                gap={2}
+                minH="70px"
+              >
+                <Text fontWeight="700" color={member.color}>
                   {member.name}
-                </span>
+                </Text>
                 {allDayEvents.length > 0 && (
-                  <div className="daily-view__all-day">
+                  <Flex wrap="wrap" gap={2}>
                     {allDayEvents.map((ev) => (
-                      <span key={ev.id} className="daily-view__pill">
+                      <Text
+                        key={ev.id}
+                        fontSize="sm"
+                        px={2}
+                        py={1}
+                        borderRadius="full"
+                        bg={member.bg}
+                        color={member.color}
+                        fontWeight="500"
+                      >
                         {ev.summary}
-                      </span>
+                      </Text>
                     ))}
-                  </div>
+                  </Flex>
                 )}
-              </div>
-              <div className="daily-view__timeline-wrapper">
-                <div
-                  className="daily-view__timeline"
-                  style={{ height: `${timelineHeight}px` }}
+              </Box>
+              <Box px={4} pb={4} position="relative">
+                <Box
+                  position="relative"
+                  h={`${timelineHeight}px`}
+                  sx={{
+                    backgroundImage: `repeating-linear-gradient(to bottom, transparent, transparent ${HOUR_HEIGHT - 1}px, var(--chakra-colors-border-subtle) ${HOUR_HEIGHT - 1}px, var(--chakra-colors-border-subtle) ${HOUR_HEIGHT}px)`,
+                  }}
                 >
                   {timedEvents.map((ev) => {
                     const bounds = getEventBounds(ev);
@@ -86,30 +135,36 @@ export function DailyView({ date, visibleMembers }) {
                     const start = new Date(ev.start);
                     const end = new Date(ev.end);
                     return (
-                      <div
+                      <Box
                         key={ev.id}
-                        className="daily-view__event"
-                        style={{
-                          '--event-color': `var(${member.colorVar})`,
-                          '--event-bg': `var(${member.colorVar}-bg)`,
-                          top: `${bounds.top}%`,
-                          height: `${bounds.height}%`,
-                        }}
-                        title={`${member.name}: ${ev.summary} ${formatTime(start)} – ${formatTime(end)}`}
+                        position="absolute"
+                        left={0}
+                        right={0}
+                        top={`${bounds.top}%`}
+                        height={`${bounds.height}%`}
+                        bg={member.bg}
+                        borderLeft="4px solid"
+                        borderColor={member.color}
+                        borderRadius="md"
+                        boxShadow="soft"
+                        px={3}
+                        py={2}
                       >
-                        <span className="daily-view__event-title">{ev.summary}</span>
-                        <span className="daily-view__event-time">
+                        <Text fontSize="sm" fontWeight="600" color="text.primary">
+                          {ev.summary}
+                        </Text>
+                        <Text fontSize="xs" color="text.muted">
                           {formatTime(start)} – {formatTime(end)}
-                        </span>
-                      </div>
+                        </Text>
+                      </Box>
                     );
                   })}
-                </div>
-              </div>
-            </div>
+                </Box>
+              </Box>
+            </Box>
           );
         })}
-      </div>
-    </div>
+      </Flex>
+    </Box>
   );
 }

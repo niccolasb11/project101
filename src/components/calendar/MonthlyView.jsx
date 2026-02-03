@@ -1,23 +1,21 @@
-import { getMonthGrid, startOfMonth, formatShortDate, isSameMonth, isSameDay, formatMonth } from '../../utils/dateUtils';
+import { Box, SimpleGrid, Stack, Text } from '@chakra-ui/react';
+import { getMonthGrid, startOfMonth, isSameMonth, isSameDay } from '../../utils/dateUtils';
 import { getEventsInRange } from '../../data/mockEvents';
 import { FAMILY_MEMBERS } from '../../theme';
-import './MonthlyView.css';
 
-function getMemberColorVar(memberId) {
-  return FAMILY_MEMBERS.find((m) => m.id === memberId)?.colorVar ?? '--text-muted';
-}
+const WEEKDAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const MEMBER_MAP = new Map(FAMILY_MEMBERS.map((member) => [member.id, member]));
 
 export function MonthlyView({ date, visibleMembers }) {
   const monthStart = startOfMonth(date);
   const monthEnd = new Date(monthStart.getFullYear(), monthStart.getMonth() + 1, 0, 23, 59, 59, 999);
   const memberIds = visibleMembers.size ? Array.from(visibleMembers) : null;
-  const events = getEventsInRange(monthStart, monthEnd, memberIds).filter((e) =>
-    visibleMembers.has(e.memberId)
+  const events = getEventsInRange(monthStart, monthEnd, memberIds).filter((ev) =>
+    visibleMembers.has(ev.memberId),
   );
   const gridDays = getMonthGrid(date);
-  const weekDayLabels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
-  function getEventsForDay(day) {
+  function eventsForDay(day) {
     const start = new Date(day);
     start.setHours(0, 0, 0, 0);
     const end = new Date(day);
@@ -30,51 +28,91 @@ export function MonthlyView({ date, visibleMembers }) {
   }
 
   return (
-    <div className="monthly-view" id="panel-monthly" role="tabpanel" aria-labelledby="tab-monthly">
-      <div className="monthly-view__weekdays">
-        {weekDayLabels.map((label) => (
-          <div key={label} className="monthly-view__weekday">
+    <Box id="panel-monthly" role="tabpanel" aria-labelledby="tab-monthly">
+      <SimpleGrid columns={7} borderBottom="1px solid" borderColor="border.subtle" mb={2}>
+        {WEEKDAY_LABELS.map((label) => (
+          <Box
+            key={label}
+            py={2}
+            textAlign="center"
+            fontSize="xs"
+            fontWeight="600"
+            textTransform="uppercase"
+            color="text.muted"
+            bg="background.base"
+          >
             {label}
-          </div>
+          </Box>
         ))}
-      </div>
-      <div className="monthly-view__grid">
+      </SimpleGrid>
+      <SimpleGrid columns={7} spacing={0}>
         {gridDays.map((day) => {
-          const dayEvents = getEventsForDay(day);
+          const dayEvents = eventsForDay(day);
           const isCurrentMonth = isSameMonth(day, date);
           const isToday = isSameDay(day, new Date());
+          const cellBg = isCurrentMonth ? 'surface.base' : 'background.base';
+
           return (
-            <div
+            <Box
               key={day.toISOString()}
-              className={`monthly-view__day ${!isCurrentMonth ? 'monthly-view__day--other' : ''} ${isToday ? 'monthly-view__day--today' : ''}`}
+              border="1px solid"
+              borderColor="border.subtle"
+              bg={cellBg}
+              position="relative"
+              minH="120px"
+              px={3}
+              py={3}
             >
-              <span className="monthly-view__day-num">{day.getDate()}</span>
-              <div className="monthly-view__events">
+              <Text
+                fontSize="sm"
+                fontWeight="700"
+                color={isCurrentMonth ? 'text.primary' : 'text.muted'}
+                opacity={isCurrentMonth ? 1 : 0.6}
+              >
+                {day.getDate()}
+              </Text>
+              {isToday && (
+                <Box
+                  position="absolute"
+                  top={2}
+                  right={2}
+                  border="2px solid"
+                  borderColor="members.parent1"
+                  borderRadius="full"
+                  w="6px"
+                  h="6px"
+                />
+              )}
+              <Stack spacing={1} mt={3}>
                 {dayEvents.slice(0, 3).map((ev) => {
-                  const colorVar = getMemberColorVar(ev.memberId);
-                  const name = FAMILY_MEMBERS.find((m) => m.id === ev.memberId)?.name ?? ev.memberId;
+                  const member = MEMBER_MAP.get(ev.memberId);
+                  if (!member) return null;
                   return (
-                    <div
+                    <Box
                       key={ev.id}
-                      className="monthly-view__event"
-                      style={{
-                        '--event-color': `var(${colorVar})`,
-                        '--event-bg': `var(${colorVar}-bg)`,
-                      }}
-                      title={`${name}: ${ev.summary}`}
+                      px={2}
+                      py={1}
+                      borderRadius="md"
+                      bg={member.bg}
+                      color={member.color}
+                      fontSize="xs"
+                      fontWeight="600"
+                      noOfLines={1}
                     >
                       {ev.summary}
-                    </div>
+                    </Box>
                   );
                 })}
                 {dayEvents.length > 3 && (
-                  <span className="monthly-view__more">+{dayEvents.length - 3} more</span>
+                  <Text fontSize="xs" color="text.muted">
+                    +{dayEvents.length - 3} more
+                  </Text>
                 )}
-              </div>
-            </div>
+              </Stack>
+            </Box>
           );
         })}
-      </div>
-    </div>
+      </SimpleGrid>
+    </Box>
   );
 }

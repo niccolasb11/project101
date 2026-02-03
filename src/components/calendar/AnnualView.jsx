@@ -1,23 +1,21 @@
+import { Box, SimpleGrid, Text } from '@chakra-ui/react';
 import { startOfYear, addMonths, formatMonth, getMonthGrid, isSameMonth, isSameDay } from '../../utils/dateUtils';
 import { getEventsInRange as getEvents } from '../../data/mockEvents';
 import { FAMILY_MEMBERS } from '../../theme';
-import './AnnualView.css';
 
-function getMemberColorVar(memberId) {
-  return FAMILY_MEMBERS.find((m) => m.id === memberId)?.colorVar ?? '--text-muted';
-}
+const WEEKDAY_LABELS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+const MEMBER_MAP = new Map(FAMILY_MEMBERS.map((member) => [member.id, member]));
 
 export function AnnualView({ date, visibleMembers }) {
-  const year = date.getFullYear();
-  const months = Array.from({ length: 12 }, (_, i) => addMonths(startOfYear(date), i));
   const yearStart = startOfYear(date);
-  const yearEnd = new Date(year, 11, 31, 23, 59, 59, 999);
+  const months = Array.from({ length: 12 }, (_, i) => addMonths(yearStart, i));
+  const yearEnd = new Date(date.getFullYear(), 11, 31, 23, 59, 59, 999);
   const memberIds = visibleMembers.size ? Array.from(visibleMembers) : null;
-  const events = getEvents(yearStart, yearEnd, memberIds).filter((e) =>
-    visibleMembers.has(e.memberId)
+  const events = getEvents(yearStart, yearEnd, memberIds).filter((ev) =>
+    visibleMembers.has(ev.memberId),
   );
 
-  function getEventsForMonth(monthDate) {
+  function eventsForMonth(monthDate) {
     const start = new Date(monthDate.getFullYear(), monthDate.getMonth(), 1);
     const end = new Date(monthDate.getFullYear(), monthDate.getMonth() + 1, 0, 23, 59, 59, 999);
     return events.filter((ev) => {
@@ -27,55 +25,85 @@ export function AnnualView({ date, visibleMembers }) {
     });
   }
 
-  const weekDayLabels = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
-
   return (
-    <div className="annual-view" id="panel-annual" role="tabpanel" aria-labelledby="tab-annual">
-      <div className="annual-view__grid">
+    <Box id="panel-annual" role="tabpanel" aria-labelledby="tab-annual">
+      <SimpleGrid columns={{ base: 1, md: 2, xl: 4 }} spacing={6}>
         {months.map((monthDate) => {
-          const monthEvents = getEventsForMonth(monthDate);
+          const monthEvents = eventsForMonth(monthDate);
           const gridDays = getMonthGrid(monthDate);
+
           return (
-            <div key={monthDate.getMonth()} className="annual-view__month">
-              <div className="annual-view__month-title">{formatMonth(monthDate)}</div>
-              <div className="annual-view__weekdays">
-                {weekDayLabels.map((l) => (
-                  <span key={l} className="annual-view__weekday">{l}</span>
+            <Box
+              key={monthDate.getMonth()}
+              border="1px solid"
+              borderColor="border.subtle"
+              borderRadius="md"
+              bg="background.base"
+              p={4}
+            >
+              <Text fontSize="sm" fontWeight="700" textAlign="center" mb={3}>
+                {formatMonth(monthDate)}
+              </Text>
+              <SimpleGrid columns={7} spacing={1} mb={2}>
+                {WEEKDAY_LABELS.map((label) => (
+                  <Text
+                    key={label}
+                    fontSize="xs"
+                    textAlign="center"
+                    color="text.muted"
+                    fontWeight="600"
+                  >
+                    {label}
+                  </Text>
                 ))}
-              </div>
-              <div className="annual-view__days">
+              </SimpleGrid>
+              <SimpleGrid columns={7} spacing={1}>
                 {gridDays.map((day) => {
                   const isCurrentMonth = isSameMonth(day, monthDate);
                   const isToday = isSameDay(day, new Date());
-                  const dayEvs = monthEvents.filter((ev) => {
-                    const d = new Date(ev.start);
-                    return d.getDate() === day.getDate() && d.getMonth() === day.getMonth();
+                  const dayEvents = monthEvents.filter((ev) => {
+                    const start = new Date(ev.start);
+                    return start.getDate() === day.getDate() && start.getMonth() === day.getMonth();
                   });
+                  const dotColor =
+                    dayEvents.length === 1
+                      ? MEMBER_MAP.get(dayEvents[0].memberId)?.color ?? 'text.muted'
+                      : 'text.muted';
+
                   return (
-                    <div
+                    <Box
                       key={day.toISOString()}
-                      className={`annual-view__day ${!isCurrentMonth ? 'annual-view__day--other' : ''} ${isToday ? 'annual-view__day--today' : ''}`}
-                      title={dayEvs.map((e) => e.summary).join(', ') || undefined}
+                      aspectRatio="1"
+                      borderRadius="md"
+                      display="flex"
+                      alignItems="center"
+                      justifyContent="center"
+                      flexDirection="column"
+                      color={isCurrentMonth ? 'text.primary' : 'text.muted'}
+                      opacity={isCurrentMonth ? 1 : 0.5}
+                      bg={isToday ? 'members.parent1' : 'transparent'}
+                      _hover={{ bg: isToday ? 'members.parent1' : 'surface.base' }}
+                      title={dayEvents.map((ev) => ev.summary).join(', ') || undefined}
                     >
-                      <span className="annual-view__day-num">{day.getDate()}</span>
-                      {dayEvs.length > 0 && (
-                        <span
-                          className="annual-view__dot"
-                          style={{
-                            background: dayEvs.length === 1
-                              ? `var(${getMemberColorVar(dayEvs[0].memberId)})`
-                              : 'var(--text-muted)',
-                          }}
+                      <Text fontSize="xs" fontWeight={isToday ? '700' : '500'} color={isToday ? 'surface.base' : undefined}>
+                        {day.getDate()}
+                      </Text>
+                      {dayEvents.length > 0 && (
+                        <Box
+                          mt={1}
+                          boxSize="6px"
+                          borderRadius="full"
+                          bg={isToday ? 'surface.base' : dotColor}
                         />
                       )}
-                    </div>
+                    </Box>
                   );
                 })}
-              </div>
-            </div>
+              </SimpleGrid>
+            </Box>
           );
         })}
-      </div>
-    </div>
+      </SimpleGrid>
+    </Box>
   );
 }

@@ -1,6 +1,6 @@
+import { Button, ButtonGroup, useToken } from '@chakra-ui/react';
 import { ViewDailyIcon, ViewWeeklyIcon, ViewMonthlyIcon, ViewAnnualIcon } from '../assets/icons';
 import { VIEWS } from '../theme';
-import './ViewToggle.css';
 
 const ICONS = {
   daily: ViewDailyIcon,
@@ -10,27 +10,40 @@ const ICONS = {
 };
 
 export function ViewToggle({ currentView, onViewChange }) {
+  const [surface, border, textPrimary, textMuted] = useToken('colors', [
+    'surface.base',
+    'border.subtle',
+    'text.primary',
+    'text.muted',
+  ]);
+
   return (
-    <div className="view-toggle" role="tablist" aria-label="Calendar view">
+    <ButtonGroup role="tablist" aria-label="Calendar view" isAttached borderRadius="full" bg={surface} border="1px solid" borderColor={border} shadow="soft" spacing="1">
       {VIEWS.map((view) => {
         const Icon = ICONS[view.id];
         const isActive = currentView === view.id;
         return (
-          <button
+          <Button
             key={view.id}
-            type="button"
             role="tab"
             aria-selected={isActive}
             aria-controls={`panel-${view.id}`}
             id={`tab-${view.id}`}
-            className={`view-toggle__btn ${isActive ? 'view-toggle__btn--active' : ''}`}
             onClick={() => onViewChange(view.id)}
+            leftIcon={Icon ? <Icon width="18" height="18" aria-hidden /> : undefined}
+            variant={isActive ? 'solid' : 'ghost'}
+            bg={isActive ? textPrimary : 'transparent'}
+            color={isActive ? 'surface.base' : textMuted}
+            _hover={{ bg: isActive ? textPrimary : border, color: 'text.primary' }}
+            _focusVisible={{ boxShadow: 'outline' }}
+            px="4"
+            py="2"
+            borderRadius="full"
           >
-            {Icon && <Icon className="view-toggle__icon" aria-hidden />}
-            <span>{view.label}</span>
-          </button>
+            {view.label}
+          </Button>
         );
       })}
-    </div>
+    </ButtonGroup>
   );
 }

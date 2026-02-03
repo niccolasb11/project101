@@ -1,14 +1,25 @@
+import { extendTheme } from '@chakra-ui/react';
+
+const MEMBER_PALETTE = {
+  parent1: { color: 'members.parent1', bg: 'members.parent1Bg' },
+  parent2: { color: 'members.parent2', bg: 'members.parent2Bg' },
+  kid1: { color: 'members.kid1', bg: 'members.kid1Bg' },
+  kid2: { color: 'members.kid2', bg: 'members.kid2Bg' },
+  kid3: { color: 'members.kid3', bg: 'members.kid3Bg' },
+  kid4: { color: 'members.kid4', bg: 'members.kid4Bg' },
+};
+
 /**
  * Family member IDs and display config.
- * Colors are defined in CSS variables (see index.css) for easy theming.
+ * `color` / `bg` map to Chakra theme tokens defined below.
  */
 export const FAMILY_MEMBERS = [
-  { id: 'parent1', name: 'Me', colorVar: '--member-parent1', role: 'parent' },
-  { id: 'parent2', name: 'Wife', colorVar: '--member-parent2', role: 'parent' },
-  { id: 'kid1', name: 'Gabbie', colorVar: '--member-kid1', role: 'child' },
-  { id: 'kid2', name: 'Cruz', colorVar: '--member-kid2', role: 'child' },
-  { id: 'kid3', name: 'Benson', colorVar: '--member-kid3', role: 'child' },
-  { id: 'kid4', name: 'Callan', colorVar: '--member-kid4', role: 'child' },
+  { id: 'parent1', name: 'Me', role: 'parent', ...MEMBER_PALETTE.parent1 },
+  { id: 'parent2', name: 'Wife', role: 'parent', ...MEMBER_PALETTE.parent2 },
+  { id: 'kid1', name: 'Gabbie', role: 'child', ...MEMBER_PALETTE.kid1 },
+  { id: 'kid2', name: 'Cruz', role: 'child', ...MEMBER_PALETTE.kid2 },
+  { id: 'kid3', name: 'Benson', role: 'child', ...MEMBER_PALETTE.kid3 },
+  { id: 'kid4', name: 'Callan', role: 'child', ...MEMBER_PALETTE.kid4 },
 ];
 
 export const VIEWS = [
@@ -17,3 +28,61 @@ export const VIEWS = [
   { id: 'monthly', label: 'Monthly' },
   { id: 'annual', label: 'Annual' },
 ];
+
+export const chakraTheme = extendTheme({
+  config: {
+    initialColorMode: 'light',
+    useSystemColorMode: false,
+  },
+  fonts: {
+    heading: "'DM Sans', system-ui, -apple-system, sans-serif",
+    body: "'DM Sans', system-ui, -apple-system, sans-serif",
+  },
+  colors: {
+    background: {
+      base: '#faf9f7',
+    },
+    surface: {
+      base: '#ffffff',
+    },
+    border: {
+      subtle: '#e7e5e4',
+    },
+    text: {
+      primary: '#1c1917',
+      muted: '#78716c',
+    },
+    members: {
+      parent1: '#1e40af',
+      parent1Bg: 'rgba(30, 64, 175, 0.15)',
+      parent2: '#be185d',
+      parent2Bg: 'rgba(190, 24, 93, 0.15)',
+      kid1: '#047857',
+      kid1Bg: 'rgba(4, 120, 87, 0.15)',
+      kid2: '#b45309',
+      kid2Bg: 'rgba(180, 83, 9, 0.15)',
+      kid3: '#6d28d9',
+      kid3Bg: 'rgba(109, 40, 217, 0.15)',
+      kid4: '#0d9488',
+      kid4Bg: 'rgba(13, 148, 136, 0.15)',
+    },
+  },
+  radii: {
+    md: '10px',
+  },
+  shadows: {
+    soft: '0 1px 3px rgba(0, 0, 0, 0.06)',
+  },
+  styles: {
+    global: {
+      'html, body': {
+        minHeight: '100%',
+        backgroundColor: 'background.base',
+        color: 'text.primary',
+      },
+      body: {
+        lineHeight: '1.5',
+      },
+    },
+  },
+});

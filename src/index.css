@@ -1,63 +1,14 @@
-/* Design tokens – family calendar */
-:root {
-  /* Family member colors (2 parents + 4 kids) */
-  --member-parent1: #1e40af;
-  --member-parent1-bg: rgba(30, 64, 175, 0.2);
-  --member-parent1-border: #1e40af;
-
-  --member-parent2: #be185d;
-  --member-parent2-bg: rgba(190, 24, 93, 0.2);
-  --member-parent2-border: #be185d;
-
-  --member-kid1: #047857;
-  --member-kid1-bg: rgba(4, 120, 87, 0.2);
-  --member-kid1-border: #047857;
-
-  --member-kid2: #b45309;
-  --member-kid2-bg: rgba(180, 83, 9, 0.2);
-  --member-kid2-border: #b45309;
-
-  --member-kid3: #6d28d9;
-  --member-kid3-bg: rgba(109, 40, 217, 0.2);
-  --member-kid3-border: #6d28d9;
-
-  --member-kid4: #0d9488;
-  --member-kid4-bg: rgba(13, 148, 136, 0.2);
-  --member-kid4-border: #0d9488;
-
-  /* UI */
-  --bg: #faf9f7;
-  --surface: #ffffff;
-  --text: #1c1917;
-  --text-muted: #78716c;
-  --border: #e7e5e4;
-  --radius: 10px;
-  --shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
-}
-
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  font-family: var(--font-sans);
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
 #root {
   min-height: 100vh;
-}
-
-button {
-  font-family: inherit;
-  cursor: pointer;
-}
-
-a {
-  color: inherit;
 }

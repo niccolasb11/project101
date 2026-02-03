@@ -1,11 +1,18 @@
 import { useState, useCallback } from 'react';
+import {
+  Box,
+  Container,
+  Flex,
+  Heading,
+  Stack,
+  useToken,
+} from '@chakra-ui/react';
 import { addDays, addWeeks, addMonths, addYears, startOfWeek, startOfMonth } from './utils/dateUtils';
 import { ViewToggle } from './components/ViewToggle';
 import { FamilyLegend } from './components/FamilyLegend';
 import { CalendarNav } from './components/CalendarNav';
 import { DailyView, WeeklyView, MonthlyView, AnnualView } from './components/calendar';
 import { FAMILY_MEMBERS } from './theme';
-import './App.css';
 
 const ALL_MEMBERS = new Set(FAMILY_MEMBERS.map((m) => m.id));
 
@@ -13,6 +20,7 @@ export default function App() {
   const [view, setView] = useState('monthly');
   const [date, setDate] = useState(() => new Date());
   const [visibleMembers, setVisibleMembers] = useState(() => new Set(ALL_MEMBERS));
+  const [surfaceBg, borderColor] = useToken('colors', ['surface.base', 'border.subtle']);
 
   const goPrev = useCallback(() => {
     setDate((d) => {
@@ -48,39 +56,58 @@ export default function App() {
   const anchorDate = view === 'weekly' ? startOfWeek(date) : view === 'monthly' ? startOfMonth(date) : date;
 
   return (
-    <div className="app">
-      <header className="app__header">
-        <div className="app__brand">
-          <h1 className="app__title">Family Calendar</h1>
-        </div>
-        <div className="app__toolbar">
-          <CalendarNav
-            view={view}
-            date={anchorDate}
-            onPrev={goPrev}
-            onNext={goNext}
-            onToday={goToday}
-          />
-          <ViewToggle currentView={view} onViewChange={setView} />
-        </div>
-        <div className="app__legend">
-          <FamilyLegend visibleMembers={visibleMembers} onToggleMember={toggleMember} />
-        </div>
-      </header>
-      <main className="app__main">
-        {view === 'daily' && (
-          <DailyView date={date} visibleMembers={visibleMembers} />
-        )}
-        {view === 'weekly' && (
-          <WeeklyView date={date} visibleMembers={visibleMembers} />
-        )}
-        {view === 'monthly' && (
-          <MonthlyView date={date} visibleMembers={visibleMembers} />
-        )}
-        {view === 'annual' && (
-          <AnnualView date={date} visibleMembers={visibleMembers} />
-        )}
-      </main>
-    </div>
+    <Box minH="100vh" bg="background.base">
+      <Box
+        as="header"
+        bg="surface.base"
+        borderBottom="1px solid"
+        borderColor="border.subtle"
+        boxShadow="soft"
+        py={{ base: 6, md: 8 }}
+      >
+        <Container maxW="6xl">
+          <Stack spacing={{ base: 4, md: 6 }}>
+            <Heading size="lg" color="text.primary">
+              Family Calendar
+            </Heading>
+            <Flex
+              direction={{ base: 'column', lg: 'row' }}
+              gap={{ base: 4, md: 6 }}
+              align={{ base: 'stretch', lg: 'center' }}
+              justify="space-between"
+            >
+              <Stack direction={{ base: 'column', md: 'row' }} spacing={{ base: 4, md: 6 }} align="center">
+                <CalendarNav
+                  view={view}
+                  date={anchorDate}
+                  onPrev={goPrev}
+                  onNext={goNext}
+                  onToday={goToday}
+                />
+                <ViewToggle currentView={view} onViewChange={setView} />
+              </Stack>
+              <FamilyLegend visibleMembers={visibleMembers} onToggleMember={toggleMember} />
+            </Flex>
+          </Stack>
+        </Container>
+      </Box>
+      <Box as="main" py={{ base: 6, md: 10 }}>
+        <Container maxW="6xl">
+          <Box
+            borderRadius="md"
+            bg={surfaceBg}
+            border="1px solid"
+            borderColor={borderColor}
+            boxShadow="soft"
+            p={{ base: 4, md: 6 }}
+          >
+            {view === 'daily' && <DailyView date={date} visibleMembers={visibleMembers} />}
+            {view === 'weekly' && <WeeklyView date={date} visibleMembers={visibleMembers} />}
+            {view === 'monthly' && <MonthlyView date={date} visibleMembers={visibleMembers} />}
+            {view === 'annual' && <AnnualView date={date} visibleMembers={visibleMembers} />}
+          </Box>
+        </Container>
+      </Box>
+    </Box>
   );
 }
