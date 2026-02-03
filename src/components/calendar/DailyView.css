@@ -1,0 +1,64 @@
+.daily-view {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.daily-view__grid {
+  display: flex;
+  min-height: 720px;
+}
+
+.daily-view__time-col {
+  flex: 0 0 72px;
+  border-right: 1px solid var(--border);
+}
+
+.daily-view__hour {
+  height: 60px;
+  display: flex;
+  align-items: flex-start;
+  padding-right: 8px;
+  justify-content: flex-end;
+}
+
+.daily-view__time-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  transform: translateY(-6px);
+}
+
+.daily-view__slots {
+  flex: 1;
+  position: relative;
+}
+
+.daily-view__slot {
+  height: 60px;
+  position: relative;
+  border-bottom: 1px solid var(--border);
+}
+
+.daily-view__event {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  border-radius: 6px;
+  padding: 4px 8px;
+  border-left: 3px solid var(--event-color);
+  background: var(--event-bg);
+  overflow: hidden;
+  font-size: 0.8rem;
+}
+
+.daily-view__event-title {
+  display: block;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.daily-view__event-time {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
