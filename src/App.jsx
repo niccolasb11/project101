@@ -11,6 +11,7 @@ import { addDays, addWeeks, addMonths, addYears, startOfWeek, startOfMonth } fro
 import { ViewToggle } from './components/ViewToggle';
 import { FamilyLegend } from './components/FamilyLegend';
 import { CalendarNav } from './components/CalendarNav';
+import { FamilyTodoList } from './components/FamilyTodoList';
 import { DailyView, WeeklyView, MonthlyView, AnnualView } from './components/calendar';
 import { FAMILY_MEMBERS } from './theme';
 
@@ -68,7 +69,7 @@ export default function App() {
         <Container maxW="6xl">
           <Stack spacing={{ base: 4, md: 6 }}>
             <Heading size="lg" color="text.primary">
-              Family Calendar
+              Becerra Familia Calendar
             </Heading>
             <Flex
               direction={{ base: 'column', lg: 'row' }}
@@ -92,20 +93,25 @@ export default function App() {
         </Container>
       </Box>
       <Box as="main" py={{ base: 6, md: 10 }}>
-        <Container maxW="6xl">
-          <Box
-            borderRadius="md"
-            bg={surfaceBg}
-            border="1px solid"
-            borderColor={borderColor}
-            boxShadow="soft"
-            p={{ base: 4, md: 6 }}
-          >
-            {view === 'daily' && <DailyView date={date} visibleMembers={visibleMembers} />}
-            {view === 'weekly' && <WeeklyView date={date} visibleMembers={visibleMembers} />}
-            {view === 'monthly' && <MonthlyView date={date} visibleMembers={visibleMembers} />}
-            {view === 'annual' && <AnnualView date={date} visibleMembers={visibleMembers} />}
-          </Box>
+        <Container maxW="7xl">
+          <Flex gap={6} direction={{ base: 'column', lg: 'row' }} align="flex-start">
+            <Box flex={1} minW={0}>
+              <Box
+                borderRadius="md"
+                bg={surfaceBg}
+                border="1px solid"
+                borderColor={borderColor}
+                boxShadow="soft"
+                p={{ base: 4, md: 6 }}
+              >
+                {view === 'daily' && <DailyView date={date} visibleMembers={visibleMembers} />}
+                {view === 'weekly' && <WeeklyView date={date} visibleMembers={visibleMembers} />}
+                {view === 'monthly' && <MonthlyView date={date} visibleMembers={visibleMembers} />}
+                {view === 'annual' && <AnnualView date={date} visibleMembers={visibleMembers} />}
+              </Box>
+            </Box>
+            <FamilyTodoList />
+          </Flex>
         </Container>
       </Box>
     </Box>

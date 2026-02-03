@@ -1,7 +1,8 @@
 import { Fragment } from 'react';
-import { Box, Grid, GridItem, Text } from '@chakra-ui/react';
+import { Box, Grid, GridItem } from '@chakra-ui/react';
 import { getWeekDays, startOfWeek, formatDay, getHoursOfDay, formatTime } from '../../utils/dateUtils';
 import { getEventsInRange } from '../../data/mockEvents';
+import { getEventEmoji } from '../../utils/eventEmoji';
 import { FAMILY_MEMBERS } from '../../theme';
 
 const HOURS = getHoursOfDay(5, 23);
@@ -98,7 +99,7 @@ export function WeeklyView({ date, visibleMembers }) {
                       fontWeight="600"
                       noOfLines={1}
                     >
-                      {ev.summary}
+                      {getEventEmoji(ev)} {ev.summary}
                     </Box>
                   );
                 })}

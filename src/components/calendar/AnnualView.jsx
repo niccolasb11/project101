@@ -1,6 +1,7 @@
 import { Box, SimpleGrid, Text } from '@chakra-ui/react';
 import { startOfYear, addMonths, formatMonth, getMonthGrid, isSameMonth, isSameDay } from '../../utils/dateUtils';
 import { getEventsInRange as getEvents } from '../../data/mockEvents';
+import { getEventEmoji } from '../../utils/eventEmoji';
 import { FAMILY_MEMBERS } from '../../theme';
 
 const WEEKDAY_LABELS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
@@ -83,7 +84,7 @@ export function AnnualView({ date, visibleMembers }) {
                       opacity={isCurrentMonth ? 1 : 0.5}
                       bg={isToday ? 'members.parent1' : 'transparent'}
                       _hover={{ bg: isToday ? 'members.parent1' : 'surface.base' }}
-                      title={dayEvents.map((ev) => ev.summary).join(', ') || undefined}
+                      title={dayEvents.map((ev) => `${getEventEmoji(ev)} ${ev.summary}`).join(', ') || undefined}
                     >
                       <Text fontSize="xs" fontWeight={isToday ? '700' : '500'} color={isToday ? 'surface.base' : undefined}>
                         {day.getDate()}

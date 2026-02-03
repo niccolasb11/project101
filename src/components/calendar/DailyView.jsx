@@ -1,6 +1,7 @@
 import { Box, Flex, Text, VStack } from '@chakra-ui/react';
 import { getHoursOfDay, formatTime, startOfDay } from '../../utils/dateUtils';
 import { getEventsInRange } from '../../data/mockEvents';
+import { getEventEmoji } from '../../utils/eventEmoji';
 import { FAMILY_MEMBERS } from '../../theme';
 
 const START_HOUR = 5;
@@ -115,7 +116,7 @@ export function DailyView({ date, visibleMembers }) {
                         color={member.color}
                         fontWeight="500"
                       >
-                        {ev.summary}
+                        {getEventEmoji(ev)} {ev.summary}
                       </Text>
                     ))}
                   </Flex>
@@ -151,7 +152,7 @@ export function DailyView({ date, visibleMembers }) {
                         py={2}
                       >
                         <Text fontSize="sm" fontWeight="600" color="text.primary">
-                          {ev.summary}
+                          {getEventEmoji(ev)} {ev.summary}
                         </Text>
                         <Text fontSize="xs" color="text.muted">
                           {formatTime(start)} – {formatTime(end)}

@@ -1,6 +1,7 @@
 import { Box, SimpleGrid, Stack, Text } from '@chakra-ui/react';
 import { getMonthGrid, startOfMonth, isSameMonth, isSameDay } from '../../utils/dateUtils';
 import { getEventsInRange } from '../../data/mockEvents';
+import { getEventEmoji } from '../../utils/eventEmoji';
 import { FAMILY_MEMBERS } from '../../theme';
 
 const WEEKDAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -99,7 +100,7 @@ export function MonthlyView({ date, visibleMembers }) {
                       fontWeight="600"
                       noOfLines={1}
                     >
-                      {ev.summary}
+                      {getEventEmoji(ev)} {ev.summary}
                     </Box>
                   );
                 })}

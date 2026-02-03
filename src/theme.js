@@ -31,27 +31,23 @@ export const VIEWS = [
 
 export const chakraTheme = extendTheme({
   config: {
-    initialColorMode: 'light',
+    initialColorMode: 'dark',
     useSystemColorMode: false,
   },
   fonts: {
     heading: "'DM Sans', system-ui, -apple-system, sans-serif",
     body: "'DM Sans', system-ui, -apple-system, sans-serif",
   },
+  semanticTokens: {
+    colors: {
+      'background.base': { default: '#faf9f7', _dark: '#1a1a1d' },
+      'surface.base': { default: '#ffffff', _dark: '#242428' },
+      'border.subtle': { default: '#e7e5e4', _dark: '#3d3d42' },
+      'text.primary': { default: '#1c1917', _dark: '#f5f5f5' },
+      'text.muted': { default: '#78716c', _dark: '#a0a0a5' },
+    },
+  },
   colors: {
-    background: {
-      base: '#faf9f7',
-    },
-    surface: {
-      base: '#ffffff',
-    },
-    border: {
-      subtle: '#e7e5e4',
-    },
-    text: {
-      primary: '#1c1917',
-      muted: '#78716c',
-    },
     members: {
       parent1: '#1e40af',
       parent1Bg: 'rgba(30, 64, 175, 0.15)',
