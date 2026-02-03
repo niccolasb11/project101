@@ -12,6 +12,8 @@ import { ViewToggle } from './components/ViewToggle';
 import { FamilyLegend } from './components/FamilyLegend';
 import { CalendarNav } from './components/CalendarNav';
 import { FamilyTodoList } from './components/FamilyTodoList';
+import { CotswoldsBanner } from './components/CotswoldsBanner';
+import { GeneralConferenceQuote } from './components/GeneralConferenceQuote';
 import { DailyView, WeeklyView, MonthlyView, AnnualView } from './components/calendar';
 import { FAMILY_MEMBERS } from './theme';
 
@@ -58,6 +60,7 @@ export default function App() {
 
   return (
     <Box minH="100vh" bg="background.base">
+      <CotswoldsBanner />
       <Box
         as="header"
         bg="surface.base"
@@ -89,6 +92,7 @@ export default function App() {
               </Stack>
               <FamilyLegend visibleMembers={visibleMembers} onToggleMember={toggleMember} />
             </Flex>
+            <GeneralConferenceQuote />
           </Stack>
         </Container>
       </Box>

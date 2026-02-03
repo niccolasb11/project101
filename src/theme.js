@@ -14,8 +14,8 @@ const MEMBER_PALETTE = {
  * `color` / `bg` map to Chakra theme tokens defined below.
  */
 export const FAMILY_MEMBERS = [
-  { id: 'parent1', name: 'Me', role: 'parent', ...MEMBER_PALETTE.parent1 },
-  { id: 'parent2', name: 'Wife', role: 'parent', ...MEMBER_PALETTE.parent2 },
+  { id: 'parent1', name: 'Dad', role: 'parent', ...MEMBER_PALETTE.parent1 },
+  { id: 'parent2', name: 'Mom', role: 'parent', ...MEMBER_PALETTE.parent2 },
   { id: 'kid1', name: 'Gabbie', role: 'child', ...MEMBER_PALETTE.kid1 },
   { id: 'kid2', name: 'Cruz', role: 'child', ...MEMBER_PALETTE.kid2 },
   { id: 'kid3', name: 'Benson', role: 'child', ...MEMBER_PALETTE.kid3 },
@@ -49,18 +49,18 @@ export const chakraTheme = extendTheme({
   },
   colors: {
     members: {
-      parent1: '#1e40af',
-      parent1Bg: 'rgba(30, 64, 175, 0.15)',
-      parent2: '#be185d',
-      parent2Bg: 'rgba(190, 24, 93, 0.15)',
-      kid1: '#047857',
-      kid1Bg: 'rgba(4, 120, 87, 0.15)',
-      kid2: '#b45309',
-      kid2Bg: 'rgba(180, 83, 9, 0.15)',
-      kid3: '#6d28d9',
-      kid3Bg: 'rgba(109, 40, 217, 0.15)',
-      kid4: '#0d9488',
-      kid4Bg: 'rgba(13, 148, 136, 0.15)',
+      parent1: '#2563eb',
+      parent1Bg: 'rgba(37, 99, 235, 0.25)',
+      parent2: '#db2777',
+      parent2Bg: 'rgba(219, 39, 119, 0.25)',
+      kid1: '#059669',
+      kid1Bg: 'rgba(5, 150, 105, 0.25)',
+      kid2: '#ea580c',
+      kid2Bg: 'rgba(234, 88, 12, 0.25)',
+      kid3: '#7c3aed',
+      kid3Bg: 'rgba(124, 58, 237, 0.25)',
+      kid4: '#0891b2',
+      kid4Bg: 'rgba(8, 145, 178, 0.25)',
     },
   },
   radii: {

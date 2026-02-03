@@ -19,6 +19,7 @@ export function FamilyLegend({ visibleMembers, onToggleMember }) {
                 bg={isVisible ? member.bg : 'transparent'}
                 color={isVisible ? member.color : 'text.muted'}
                 borderColor={isVisible ? member.color : 'border.subtle'}
+                fontWeight="600"
                 onClick={() => onToggleMember(member.id)}
                 aria-pressed={isVisible}
                 leftIcon={
